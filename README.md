@@ -2,7 +2,7 @@
 
 Play Minecraft, Doom and other games with a DJ controller, or any other MIDI controller. The program reads the MIDI signals and turns them into keyboard and mouse input.
 
-You pick a saved mapping from a menu. If your controller is not there yet, the program learns it: you press each button once and choose what it does in the game. No code needed.
+You pick a saved mapping from a menu. If your controller is not there yet, the program learns it: you choose a key, then press the button you want for it. No code needed.
 
 | | Minecraft | Doom |
 |---|---|---|
@@ -25,14 +25,19 @@ pip install -r requirements.txt
 ## Play
 
 1. Connect the controller and close DJ software such as rekordbox.
-2. Start the program and choose a mapping by its number:
+2. Start the program, choose a mapping with the arrow keys and press Enter:
 
    ```bash
    python midi_game.py
    ```
 
-   Mappings for the controller you have connected come first, marked `[connected]`.
-3. Switch to the game. Press `Ctrl+C` in the terminal to stop.
+   ```
+    ❯ Minecraft  Pioneer XDJ-XZ  █████░░░░░░░░░░░  33%  ● connected
+      Doom       Pioneer XDJ-RX  ████████████████ 100%
+   ```
+
+   The bar shows how many of the game's actions have a control. Mappings for the connected controller come first.
+3. Choose **Play** and switch to the game. The controls light up on the screen as you use them. Press `Ctrl+C` in the terminal to stop.
 
 To skip the menu, name the mapping:
 
@@ -40,7 +45,7 @@ To skip the menu, name the mapping:
 python midi_game.py play pioneer-xdj-xz/minecraft
 ```
 
-Add `--dry-run` to print the actions without pressing anything. It is a good way to test a mapping.
+To check a mapping without pressing any keys, choose **Test without sending anything** in the menu, or add `--dry-run`.
 
 ### Minecraft on the XDJ-XZ
 
@@ -65,35 +70,22 @@ Press **LINK**, then **LOAD 2**, to put deck 2 in control mode. Loading a track 
 
 ## Add your controller
 
-### 1. Teach it the controls
+Connect it, start `python midi_game.py` and choose **Create a mapping**. Pick the MIDI port and the game. Then, for each thing you want to control:
 
-Connect the controller and run:
+1. Pick an action from the list, such as `Walk forward  w`. Or choose **Type a key to control** and write the key itself: `w`, `space`, `shift`, `f5`, `left click`, `mouse x`, `scroll up`.
+2. Use the control you want for it: press the button, move the fader or turn the jog. The program recognizes it, and you do not need to name anything.
 
-```bash
-python midi_game.py new-controller
-```
+The first time you use a jog, you are also asked to turn it slowly to the **right**, so the program learns its direction.
 
-Choose its MIDI port and give it a name. Then, for each control you want to use:
+The percentage goes up as you map. You do not need to reach 100%. Choose **Save** when you are done, and the mapping shows up in the menu.
 
-1. Type a name, like `Left PLAY`.
-2. Say what it is: a button, a fader or knob, or a jog wheel.
-3. Use it when asked. Press buttons a few times, move faders from end to end, and turn jogs slowly to the **right**.
+- **Change it later:** select it in the menu and choose **Edit the mapping**.
+- **Remove a control, or pick one from a list:** choose the action and press `Ctrl+C` when it asks you to use the control.
+- **Your game is not listed:** choose **Another game**, type its name, and add the keys you need.
 
-Press Enter on an empty name to finish. The controller is saved in `controllers/`. Run the command again to add more controls to it.
+### Share it
 
-### 2. Choose what each control does
-
-```bash
-python midi_game.py new-mapping
-```
-
-Choose the controller and the game. The program goes through the game's actions, and you choose a control for each one or press Enter to skip it. The mapping is saved in `mappings/` and shows up in the menu.
-
-You can save several mappings for the same game by giving them different names.
-
-### 3. Share it
-
-Open a pull request with your new files in `controllers/` and `mappings/`, and everyone with the same controller can use them.
+Open a pull request with your new files in `controllers/`, `mappings/` and `games/`, and everyone with the same controller can use them.
 
 ## How it is organized
 
@@ -119,6 +111,8 @@ Settings are in the mapping, for example `mappings/pioneer-xdj-xz/minecraft.json
 {"action": "look_x", "control": "deck2_jog", "sensitivity": 0.25}
 ```
 
+A binding can also name a key directly, without a game action: `{"key": "f5", "control": "deck2_cue"}`.
+
 | Setting | Used with | Meaning |
 |---|---|---|
 | `sensitivity` | Mouse movement | Higher is faster, negative inverts the direction |
@@ -128,7 +122,7 @@ Settings are in the mapping, for example `mappings/pioneer-xdj-xz/minecraft.json
 
 ### Add a game
 
-Create a file in `games/`, for example `games/tetris.json`:
+**Another game** in the menu is enough to play. To give a game a list of named actions, and a percentage, create a file in `games/`, for example `games/tetris.json`:
 
 ```json
 {
@@ -151,7 +145,7 @@ Then run `python midi_game.py new-mapping`. An action does one of these:
 
 ### Controller files
 
-The wizard writes these for you. To edit one by hand:
+The program writes these for you. To edit one by hand:
 
 | Field | Meaning |
 |---|---|
@@ -171,9 +165,9 @@ The wizard writes these for you. To edit one by hand:
 |---|---|
 | `python midi_game.py` | Menu |
 | `python midi_game.py play <mapping>` | Play with a saved mapping |
-| `python midi_game.py list` | Show mappings, controllers, games and connected ports |
-| `python midi_game.py new-controller` | Learn a controller |
-| `python midi_game.py new-mapping` | Connect controls to a game's actions |
+| `python midi_game.py edit <mapping>` | Change a saved mapping |
+| `python midi_game.py list` | Show mappings and how complete they are, controllers, games and connected ports |
+| `python midi_game.py new-mapping` | Choose keys and the controls for them |
 | `python midi_game.py monitor` | Show everything the controller sends |
 
 ## Problems
