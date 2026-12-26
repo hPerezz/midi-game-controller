@@ -34,7 +34,7 @@ class PynputOutput:
         try:
             return self._keys[name]
         except KeyError:
-            raise ProfileError(f"unknown key '{name}'") from None
+            raise ProfileError(f"tecla desconhecida '{name}'") from None
 
     def key(self, name, down):
         (self.keyboard.press if down else self.keyboard.release)(self.resolve_key(name))
@@ -63,8 +63,8 @@ class MacOutput(PynputOutput):
         self.q = Quartz
         self.held = []
         if not Quartz.CGPreflightPostEventAccess():
-            raise ProfileError("allow your terminal in System Settings > Privacy & Security > "
-                               "Accessibility, then run this again")
+            raise ProfileError("libere o seu terminal em Ajustes do Sistema > Privacidade e Segurança > "
+                               "Acessibilidade e rode de novo")
         self._mouse = {
             "left": (Quartz.kCGMouseButtonLeft, Quartz.kCGEventLeftMouseDown,
                      Quartz.kCGEventLeftMouseUp, Quartz.kCGEventLeftMouseDragged),

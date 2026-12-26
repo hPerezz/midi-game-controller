@@ -51,7 +51,8 @@ def make_control(kind, signal):
     """Return (name, control) for a control that is not saved yet."""
     midi, channel, number = signal
     where = f"{midi} {number}" if number is not None else midi
-    control = {"label": f"{kind.capitalize()} ({where}, channel {channel})",
+    shown = {"button": "Botão", "fader": "Fader", "jog": "Jog"}[kind]
+    control = {"label": f"{shown} ({where}, canal {channel})",
                "type": kind, "midi": midi, "channel": channel}
     if number is not None:
         control["number"] = number

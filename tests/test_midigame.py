@@ -196,9 +196,13 @@ class ScreensTest(unittest.TestCase):
 
     def test_typed_keys(self):
         for text, output in (("W", {"key": "w"}), (" Space ", {"key": "space"}), ("escape", {"key": "esc"}),
-                             ("Left  click", {"mouse": "left"}), ("mouse x", {"mouse_move": "x"}),
+                             ("Left  click", {"mouse": "left"}), ("Espaço", {"key": "space"}),
+                             ("seta pra cima", {"key": "up"}), ("clique direito", {"mouse": "right"}), ("mouse x", {"mouse_move": "x"}),
                              ("PLAY", None), ("", None)):
             self.assertEqual(keys.parse(text), output)
+        # What the screen shows can always be typed back.
+        for output in [{"key": key} for key in keys.SPECIAL] + list(keys.MOUSE.values()):
+            self.assertEqual(keys.parse(keys.name(output)), output)
 
     def test_percent(self):
         game = profiles.games()["minecraft"]

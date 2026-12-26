@@ -31,7 +31,7 @@ STYLE = questionary.Style([
 
 def _run(question):
     if not sys.stdin.isatty():
-        raise ProfileError("the menus need a terminal; use 'play <mapping>' or 'list' instead")
+        raise ProfileError("os menus precisam de um terminal; use 'play <mapping>' ou 'list'")
     return question.unsafe_ask()
 
 
@@ -53,7 +53,7 @@ def select(title, options, default=None):
         choices.append(choice)
     index = _run(questionary.select(
         title, choices=choices, default=selected, style=STYLE, qmark="♪", pointer="❯",
-        instruction="(↑ ↓ and Enter)"))
+        instruction="(↑ ↓ e Enter)"))
     return options[index][0]
 
 
@@ -63,11 +63,12 @@ def text(title, default="", validate=None):
 
 
 def confirm(title, default=False):
-    return _run(questionary.confirm(title, default=default, style=STYLE, qmark="♪"))
+    # questionary.confirm only takes y/n.
+    return select(title, [(True, "Sim"), (False, "Não")], default=default)
 
 
 def pause():
-    _run(questionary.press_any_key_to_continue("Press any key to go back", style=STYLE))
+    _run(questionary.press_any_key_to_continue("Aperte qualquer tecla pra voltar", style=STYLE))
 
 
 def waiting(message, hint):
@@ -112,7 +113,7 @@ def header(title, *lines):
 def progress_line(done, total, what):
     filled, empty = bar(done, total, 24)
     return Text.assemble((filled, ACCENT), (empty, "dim"), (f" {percent(done, total)}%", "bold"),
-                         (f"  {done} of {total} {what}", "dim"))
+                         (f"  {done} de {total} {what}", "dim"))
 
 
 def table(title, columns):

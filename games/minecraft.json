@@ -1,20 +1,20 @@
 {
   "name": "Minecraft",
   "actions": {
-    "forward": {"label": "Walk forward", "key": "w"},
-    "back": {"label": "Walk back", "key": "s"},
-    "left": {"label": "Walk left", "key": "a"},
-    "right": {"label": "Walk right", "key": "d"},
-    "look_x": {"label": "Look left / right", "mouse_move": "x"},
-    "look_y": {"label": "Look up / down", "mouse_move": "y"},
-    "attack": {"label": "Attack / mine", "mouse": "left"},
-    "use": {"label": "Use / place", "mouse": "right"},
-    "jump": {"label": "Jump", "key": "space"},
-    "sneak": {"label": "Sneak", "key": "shift"},
-    "sprint": {"label": "Sprint", "key": "ctrl"},
-    "inventory": {"label": "Inventory", "key": "e"},
-    "drop": {"label": "Drop item", "key": "q"},
-    "next_item": {"label": "Next hotbar item", "scroll": -1},
-    "previous_item": {"label": "Previous hotbar item", "scroll": 1}
+    "forward": {"label": "Andar pra frente", "key": "w"},
+    "back": {"label": "Andar pra trás", "key": "s"},
+    "left": {"label": "Andar pra esquerda", "key": "a"},
+    "right": {"label": "Andar pra direita", "key": "d"},
+    "look_x": {"label": "Olhar pros lados", "mouse_move": "x"},
+    "look_y": {"label": "Olhar pra cima / baixo", "mouse_move": "y"},
+    "attack": {"label": "Atacar / minerar", "mouse": "left"},
+    "use": {"label": "Usar / colocar", "mouse": "right"},
+    "jump": {"label": "Pular", "key": "space"},
+    "sneak": {"label": "Agachar", "key": "shift"},
+    "sprint": {"label": "Correr", "key": "ctrl"},
+    "inventory": {"label": "Inventário", "key": "e"},
+    "drop": {"label": "Largar item", "key": "q"},
+    "next_item": {"label": "Próximo item", "scroll": -1},
+    "previous_item": {"label": "Item anterior", "scroll": 1}
   }
 }
