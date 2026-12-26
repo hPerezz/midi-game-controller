@@ -4,8 +4,8 @@
   "controls": {
     "cue": {"label": "CUE", "type": "button", "midi": "note", "channel": null, "number": 1},
     "play": {"label": "PLAY", "type": "button", "midi": "note", "channel": null, "number": 0},
-    "pitch": {"label": "Pitch slider", "type": "fader", "midi": "cc", "channel": null, "number": 29},
-    "jog": {"label": "Jog wheel", "type": "jog", "midi": "cc", "channel": null, "number": 16, "fixed_step": true},
-    "control_17": {"label": "Control 17", "type": "fader", "midi": "cc", "channel": null, "number": 17}
+    "pitch": {"label": "Slider de pitch", "type": "fader", "midi": "cc", "channel": null, "number": 29},
+    "jog": {"label": "Jog", "type": "jog", "midi": "cc", "channel": null, "number": 16, "fixed_step": true},
+    "control_17": {"label": "Controle 17", "type": "fader", "midi": "cc", "channel": null, "number": 17}
   }
 }

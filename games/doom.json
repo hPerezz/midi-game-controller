@@ -1,12 +1,12 @@
 {
   "name": "Doom",
   "actions": {
-    "forward": {"label": "Move forward", "key": "up"},
-    "back": {"label": "Move back", "key": "down"},
-    "left": {"label": "Left", "key": "left"},
-    "right": {"label": "Right", "key": "right"},
-    "shoot": {"label": "Shoot", "mouse": "left"},
-    "use": {"label": "Use / open doors", "key": "space"},
-    "run": {"label": "Run", "key": "shift"}
+    "forward": {"label": "Ir pra frente", "key": "up"},
+    "back": {"label": "Ir pra trás", "key": "down"},
+    "left": {"label": "Esquerda", "key": "left"},
+    "right": {"label": "Direita", "key": "right"},
+    "shoot": {"label": "Atirar", "mouse": "left"},
+    "use": {"label": "Usar / abrir portas", "key": "space"},
+    "run": {"label": "Correr", "key": "shift"}
   }
 }

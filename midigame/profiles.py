@@ -35,55 +35,55 @@ def _read(path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        raise ProfileError(f"{path} does not exist") from None
+        raise ProfileError(f"{path} não existe") from None
     except json.JSONDecodeError as error:
-        raise ProfileError(f"{path}: invalid JSON ({error})") from None
-    _need(isinstance(data, dict), path, "must be a JSON object")
+        raise ProfileError(f"{path}: JSON inválido ({error})") from None
+    _need(isinstance(data, dict), path, "precisa ser um objeto JSON")
     return data
 
 
 def check_controller(data, where):
-    _need(isinstance(data.get("name"), str), where, "needs a name")
+    _need(isinstance(data.get("name"), str), where, "falta o name")
     _need(isinstance(data.get("ports"), list) and data["ports"]
           and all(isinstance(p, str) and p for p in data["ports"]),
-          where, "ports must list at least one text to look for in the MIDI port name")
-    _need(isinstance(data.get("controls"), dict), where, "needs controls")
+          where, "ports precisa ter pelo menos um texto pra procurar no nome da porta MIDI")
+    _need(isinstance(data.get("controls"), dict), where, "falta controls")
     for name, control in data["controls"].items():
-        at = f"{where}: control '{name}'"
-        _need(isinstance(control, dict), at, "must be an object")
-        _need(control.get("type") in CONTROL_TYPES, at, f"type must be one of {CONTROL_TYPES}")
-        _need(control.get("midi") in MIDI_KINDS, at, f"midi must be one of {MIDI_KINDS}")
+        at = f"{where}: controle '{name}'"
+        _need(isinstance(control, dict), at, "precisa ser um objeto")
+        _need(control.get("type") in CONTROL_TYPES, at, f"type precisa ser um destes: {CONTROL_TYPES}")
+        _need(control.get("midi") in MIDI_KINDS, at, f"midi precisa ser um destes: {MIDI_KINDS}")
         channel = control.get("channel")
-        _need(channel is None or _is_int(channel, 1, 16), at, "channel must be 1-16, or null for any")
+        _need(channel is None or _is_int(channel, 1, 16), at, "channel precisa ser de 1 a 16, ou null pra qualquer um")
         if control["midi"] != "pitch":
-            _need(_is_int(control.get("number"), 0, 127), at, "number must be 0-127")
+            _need(_is_int(control.get("number"), 0, 127), at, "number precisa ser de 0 a 127")
         if control["type"] == "jog":
-            _need(control["midi"] == "cc", at, "a jog must use cc")
+            _need(control["midi"] == "cc", at, "um jog precisa usar cc")
             _need(control.get("encoding", "center64") in ("center64", "twos_complement"),
-                  at, "encoding must be center64 or twos_complement")
+                  at, "encoding precisa ser center64 ou twos_complement")
 
 
 def check_game(data, where):
-    _need(isinstance(data.get("name"), str), where, "needs a name")
-    _need(isinstance(data.get("actions"), dict), where, "needs actions")
+    _need(isinstance(data.get("name"), str), where, "falta o name")
+    _need(isinstance(data.get("actions"), dict), where, "falta actions")
     for name, action in data["actions"].items():
-        at = f"{where}: action '{name}'"
-        _need(isinstance(action, dict), at, "must be an object")
+        at = f"{where}: ação '{name}'"
+        _need(isinstance(action, dict), at, "precisa ser um objeto")
         check_sends(action, at)
 
 
 def check_sends(item, at):
     kinds = list(keys.sends(item))
-    _need(len(kinds) == 1, at, f"needs exactly one of {keys.KINDS}")
+    _need(len(kinds) == 1, at, f"precisa de exatamente um destes: {keys.KINDS}")
     value = item[kinds[0]]
     if kinds[0] == "key":
-        _need(isinstance(value, str) and value, at, "key must be a key name")
+        _need(isinstance(value, str) and value, at, "key precisa ser o nome de uma tecla")
     elif kinds[0] == "mouse":
-        _need(value in ("left", "right", "middle"), at, "mouse must be left, right or middle")
+        _need(value in ("left", "right", "middle"), at, "mouse precisa ser left, right ou middle")
     elif kinds[0] == "mouse_move":
-        _need(value in ("x", "y"), at, "mouse_move must be x or y")
+        _need(value in ("x", "y"), at, "mouse_move precisa ser x ou y")
     else:
-        _need(_is_int(value, -100, 100) and value != 0, at, "scroll must be a whole number, not 0")
+        _need(_is_int(value, -100, 100) and value != 0, at, "scroll precisa ser um número inteiro diferente de 0")
 
 
 def action_of(binding, game):
@@ -92,24 +92,24 @@ def action_of(binding, game):
 
 
 def check_mapping(data, controller, game, where):
-    _need(isinstance(data.get("bindings"), list), where, "needs bindings")
+    _need(isinstance(data.get("bindings"), list), where, "falta bindings")
     for index, binding in enumerate(data["bindings"], 1):
         at = f"{where}: binding {index}"
-        _need(isinstance(binding, dict), at, "must be an object")
+        _need(isinstance(binding, dict), at, "precisa ser um objeto")
         control = controller["controls"].get(binding.get("control"))
         action = action_of(binding, game)
-        _need(control is not None, at, f"unknown control '{binding.get('control')}'")
-        _need(action is not None, at, f"unknown action '{binding.get('action')}'")
+        _need(control is not None, at, f"controle desconhecido '{binding.get('control')}'")
+        _need(action is not None, at, f"ação desconhecida '{binding.get('action')}'")
         check_sends(action, at)
         if "mouse_move" in action:
-            _need(control["type"] != "button", at, "a button cannot move the mouse, use a jog or fader")
-            _need(_is_number(binding.get("sensitivity", 1)), at, "sensitivity must be a number")
+            _need(control["type"] != "button", at, "um botão não move o mouse, use um jog ou fader")
+            _need(_is_number(binding.get("sensitivity", 1)), at, "sensitivity precisa ser um número")
         elif control["type"] == "fader":
-            _need(("above" in binding) != ("below" in binding), at, "a fader needs either above or below")
+            _need(("above" in binding) != ("below" in binding), at, "um fader precisa de above ou below")
             for field in ("above", "below", "hysteresis"):
-                _need(_is_number(binding.get(field, 0)), at, f"{field} must be a number")
+                _need(_is_number(binding.get(field, 0)), at, f"{field} precisa ser um número")
         elif control["type"] == "jog":
-            _need(binding.get("turn") in ("left", "right"), at, "a jog needs turn: left or right")
+            _need(binding.get("turn") in ("left", "right"), at, "um jog precisa de turn: left ou right")
 
 
 def _load_folder(folder, check):
@@ -135,8 +135,8 @@ def mappings():
     for path in sorted((ROOT / "mappings").glob("*/*.json")):
         data, where = _read(path), path.relative_to(ROOT)
         _need(data.get("controller") in all_controllers, where,
-              f"unknown controller '{data.get('controller')}'")
-        _need(data.get("game") in all_games, where, f"unknown game '{data.get('game')}'")
+              f"controladora desconhecida '{data.get('controller')}'")
+        _need(data.get("game") in all_games, where, f"jogo desconhecido '{data.get('game')}'")
         check_mapping(data, all_controllers[data["controller"]], all_games[data["game"]], where)
         result[f"{path.parent.name}/{path.stem}"] = data
     return result
