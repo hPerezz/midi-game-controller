@@ -1,0 +1,13 @@
+{
+  "controller": "pioneer-xdj-rx",
+  "game": "doom",
+  "bindings": [
+    {"action": "forward", "control": "pitch", "below": 60},
+    {"action": "back", "control": "pitch", "above": 64},
+    {"action": "left", "control": "jog", "turn": "right"},
+    {"action": "right", "control": "jog", "turn": "left"},
+    {"action": "shoot", "control": "cue"},
+    {"action": "use", "control": "play"},
+    {"action": "run", "control": "control_17", "above": 64}
+  ]
+}

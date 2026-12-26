@@ -1,0 +1,13 @@
+{
+  "name": "Pioneer XDJ-XZ",
+  "ports": ["XDJ-XZ"],
+  "setup": "Close rekordbox, press LINK, then LOAD 2 to put deck 2 in control mode. A track loaded on the deck cancels it.",
+  "controls": {
+    "volume_fader": {"label": "Volume fader", "type": "fader", "midi": "cc", "channel": 5, "number": 18},
+    "mixer_cue": {"label": "Mixer headphone CUE", "type": "button", "midi": "cc", "channel": 5, "number": 71},
+    "deck2_jog": {"label": "Deck 2 jog, hand on top", "type": "jog", "midi": "cc", "channel": 2, "number": 34},
+    "deck2_jog_ring": {"label": "Deck 2 jog, ring or spinning freely", "type": "jog", "midi": "cc", "channel": 2, "number": 33},
+    "deck2_cue": {"label": "Deck 2 CUE", "type": "button", "midi": "note", "channel": 2, "number": 1},
+    "deck2_play": {"label": "Deck 2 PLAY", "type": "button", "midi": "note", "channel": 2, "number": 0}
+  }
+}

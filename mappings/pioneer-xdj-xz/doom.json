@@ -1,0 +1,12 @@
+{
+  "controller": "pioneer-xdj-xz",
+  "game": "doom",
+  "bindings": [
+    {"action": "forward", "control": "volume_fader", "above": 19, "hysteresis": 9},
+    {"action": "left", "control": "deck2_jog", "turn": "left"},
+    {"action": "right", "control": "deck2_jog", "turn": "right"},
+    {"action": "shoot", "control": "deck2_cue"},
+    {"action": "use", "control": "deck2_play"},
+    {"action": "run", "control": "mixer_cue"}
+  ]
+}
