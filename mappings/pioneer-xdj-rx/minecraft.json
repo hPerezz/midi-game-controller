@@ -1,0 +1,11 @@
+{
+  "controller": "pioneer-xdj-rx",
+  "game": "minecraft",
+  "bindings": [
+    {"action": "forward", "control": "pitch", "below": 60},
+    {"action": "back", "control": "pitch", "above": 64},
+    {"action": "look_x", "control": "jog", "sensitivity": 10},
+    {"action": "attack", "control": "cue"},
+    {"action": "jump", "control": "play"}
+  ]
+}

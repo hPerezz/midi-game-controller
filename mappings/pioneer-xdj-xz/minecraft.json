@@ -1,0 +1,11 @@
+{
+  "controller": "pioneer-xdj-xz",
+  "game": "minecraft",
+  "bindings": [
+    {"action": "forward", "control": "volume_fader", "above": 19, "hysteresis": 9},
+    {"action": "look_x", "control": "deck2_jog", "sensitivity": 0.25},
+    {"action": "attack", "control": "deck2_cue"},
+    {"action": "use", "control": "deck2_play"},
+    {"action": "jump", "control": "mixer_cue"}
+  ]
+}

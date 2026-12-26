@@ -1,0 +1,20 @@
+{
+  "name": "Minecraft",
+  "actions": {
+    "forward": {"label": "Walk forward", "key": "w"},
+    "back": {"label": "Walk back", "key": "s"},
+    "left": {"label": "Walk left", "key": "a"},
+    "right": {"label": "Walk right", "key": "d"},
+    "look_x": {"label": "Look left / right", "mouse_move": "x"},
+    "look_y": {"label": "Look up / down", "mouse_move": "y"},
+    "attack": {"label": "Attack / mine", "mouse": "left"},
+    "use": {"label": "Use / place", "mouse": "right"},
+    "jump": {"label": "Jump", "key": "space"},
+    "sneak": {"label": "Sneak", "key": "shift"},
+    "sprint": {"label": "Sprint", "key": "ctrl"},
+    "inventory": {"label": "Inventory", "key": "e"},
+    "drop": {"label": "Drop item", "key": "q"},
+    "next_item": {"label": "Next hotbar item", "scroll": -1},
+    "previous_item": {"label": "Previous hotbar item", "scroll": 1}
+  }
+}
