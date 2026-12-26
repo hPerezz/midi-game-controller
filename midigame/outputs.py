@@ -1,23 +1,23 @@
 """Send keyboard and mouse input to the computer."""
 import sys
 
-from .profiles import ProfileError
+from .profiles import ProfileError, action_of
 
 
-class PrintOutput:
-    """Used by --dry-run: shows the actions without sending them."""
+class NoOutput:
+    """Used by --dry-run: the screen shows the actions, nothing is sent."""
 
     def key(self, name, down):
-        print(f"key {name} {'down' if down else 'up'}")
+        pass
 
     def button(self, name, down):
-        print(f"mouse {name} {'down' if down else 'up'}")
+        pass
 
     def move(self, dx, dy):
-        print(f"mouse move x={dx} y={dy}")
+        pass
 
     def scroll(self, amount):
-        print(f"scroll {amount}")
+        pass
 
 
 class PynputOutput:
@@ -103,12 +103,12 @@ class MacOutput(PynputOutput):
         q.CGEventPost(q.kCGHIDEventTap, event)
 
 
-def create(game, dry_run=False):
+def create(game, mapping, dry_run=False):
     if dry_run:
-        return PrintOutput()
+        return NoOutput()
     classes = {"darwin": MacOutput, "win32": WindowsOutput}
     output = classes.get(sys.platform, PynputOutput)()
-    for action in game["actions"].values():
+    for action in (action_of(binding, game) for binding in mapping["bindings"]):
         if "key" in action:
             output.resolve_key(action["key"])  # fail now, not in the middle of a game
     return output

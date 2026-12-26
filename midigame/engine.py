@@ -1,6 +1,8 @@
 """Turn MIDI messages into game actions, following a mapping."""
 import time
 
+from . import keys, profiles
+
 # A jog has no "released" message: a held action ends this long after it stops.
 JOG_IDLE = 0.1
 
@@ -33,14 +35,15 @@ def jog_ticks(control, value):
 class Engine:
     def __init__(self, controller, game, mapping, output, clock=time.monotonic):
         self.controls = controller["controls"]
-        self.actions = game["actions"]
         self.bindings = mapping["bindings"]
+        self.sends = [keys.sends(profiles.action_of(b, game)) for b in self.bindings]
         self.output = output
         self.clock = clock
         self.active = set()                   # indexes of bindings held down
         self.moves = {"x": 0.0, "y": 0.0}     # mouse movement not sent yet
         self.fader_values = {}
         self.jog_seen = {}                    # binding index -> last movement time
+        self.moved = {}                       # same, for mouse movement
 
     def handle(self, msg):
         key = message_key(msg)
@@ -59,7 +62,9 @@ class Engine:
         for index, binding in enumerate(self.bindings):
             if binding["control"] != name:
                 continue
-            axis = self.actions[binding["action"]].get("mouse_move")
+            axis = self.sends[index].get("mouse_move")
+            if axis:
+                self.moved[index] = self.clock()
             if control["type"] == "jog":
                 ticks = jog_ticks(control, value)
                 if axis:
@@ -86,12 +91,11 @@ class Engine:
     def _set(self, index, down):
         if down == (index in self.active):
             return
-        name = self.bindings[index]["action"]
-        # Two controls may hold the same action: only the first press and the
+        action = self.sends[index]
+        # Two controls may hold the same key: only the first press and the
         # last release reach the game.
-        others = any(self.bindings[i]["action"] == name for i in self.active if i != index)
+        others = any(self.sends[i] == action for i in self.active if i != index)
         (self.active.add if down else self.active.discard)(index)
-        action = self.actions[name]
         if "scroll" in action:
             if down:
                 self.output.scroll(action["scroll"])
@@ -113,6 +117,11 @@ class Engine:
             self.moves["x"] -= dx
             self.moves["y"] -= dy
             self.output.move(dx, dy)
+
+    def in_use(self):
+        """Indexes of the bindings being used right now, for the screen."""
+        now = self.clock()
+        return self.active | {i for i, seen in self.moved.items() if now - seen < 0.2}
 
     def release_all(self):
         for index in list(self.active):
